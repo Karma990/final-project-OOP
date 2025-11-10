@@ -1,0 +1,131 @@
+Stylecss
+
+
+/* -------------------------------------------------- */
+/* Body & Background */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
+  background-image: url('sunsat.jpeg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  color: #161616;
+}
+
+/* -------------------------------------------------- */
+/* Header / Logo */
+#tajuk {
+  cursor: pointer;
+  color: #fff;
+  text-decoration: none;
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+#tajuk:hover {
+  color: #eef0f1;
+}
+
+/* -------------------------------------------------- */
+/* Input & Button */
+input {
+  padding: 10px;
+  font-size: 16px;
+  width: 250px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 10px 20px;
+  margin-left: 5px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+/* -------------------------------------------------- */
+/* Country Info Card */
+#country-info {
+  margin-top: 30px;
+  text-align: left;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  background: rgba(68, 114, 220, 0.9);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.2);
+  color: #fff;
+}
+
+#country-info h2 {
+  color: #000000;
+  text-align: center;
+}
+
+#country-info p {
+  line-height: 1.6;
+  margin: 6px 0;
+}
+
+#country-info img {
+  width: 150px;
+  display: block;
+  margin: 10px auto;
+  border-radius: 8px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+#country-info a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+#country-info a:hover {
+  text-decoration: underline;
+}
+
+/* -------------------------------------------------- */
+/* Favorites Table */
+table {
+  width: 80%;
+  margin: 30px auto;
+  border-collapse: collapse;
+  background: rgba(162, 83, 215, 0.9); /* sama dengan card */
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 8px rgba(0,0,0,0.2);
+  color: #fff;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+}
+
+th {
+  background-color: #007bff;
+  color: white;
+}
+
+tr:hover {
+  background-color: rgba(0,123,255,0.2);
+}
+
+/* -------------------------------------------------- */
+/* Paragraphs & Text */
+p {
+  color: #0f0202;
+}

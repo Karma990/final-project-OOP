@@ -1,0 +1,98 @@
+countryjs
+
+//class untuk country
+class Country {
+  constructor(name, officialName, capital, continents, region, subregion, population, area, languages, timezones, flag, maps) {
+    this.name = name;
+    this.officialName = officialName;
+    this.capital = capital;
+    this.continents = continents;
+    this.region = region;
+    this.subregion = subregion;
+    this.population = population;
+    this.area = area;
+    this.languages = languages;
+    this.timezones = timezones;
+    this.flag = flag;
+    this.maps = maps;
+  }
+
+  //method nk display info country
+display() {
+    return `
+      <h2>${this.name}</h2>
+      <div>
+        <img src="${this.flag}" alt="Flag of ${this.name}" width="200">
+      </div>
+      <p><strong>Official Name:</strong> ${this.officialName}</p>
+      <p><strong>Capital:</strong> ${this.capital}</p>
+      <p><strong>Continent:</strong> ${this.continents}</p>
+      <p><strong>Region:</strong> ${this.region}</p>
+      <p><strong>Subregion:</strong> ${this.subregion}</p>
+      <p><strong>Area:</strong> ${this.area}</p>
+      <p><strong>Population:</strong> ${this.population}</p>
+      <p><strong>Languages:</strong> ${this.languages}</p>
+      <p><strong>Timezones:</strong> ${this.timezones}</p>
+      <p><strong>Maps:</strong> <a href="${this.maps}" target="_blank">View on Google Maps</a></p>
+      <p><button onclick="addFavorites('${this.name}')">Add to Favorites</button></p>
+
+    `;
+  }
+}
+
+//function bila tekan butang search nk cari country
+function buttonClicked() {
+  let name = document.getElementById("countryName").value.trim();
+  if (name === "") {
+    alert("Please enter a country name.");
+    return;
+  }
+
+  fetch(`https://restcountries.com/v3.1/name/${name}`)
+  //dapatkan response dari API
+  .then((response) => {
+      if (!response.ok) throw new Error("Country not found");
+      return response.json();
+    })
+    //kalu country jumpa
+    .then((data) => {
+      //ambil data country yg awal skali
+      let c = data[0];   
+
+      //buat objek country
+      // N/A untuk data yang xde
+      let country = new Country(
+        c.name.common,
+        c.name.official,
+        c.capital ? c.capital[0] : "N/A",
+        c.continents ? c.continents[0] : "N/A",
+        c.region,
+        c.subregion,
+        c.population.toLocaleString(),
+        c.area.toLocaleString() + " km²",
+        c.languages ? Object.values(c.languages).join(", ") : "N/A",
+        c.timezones ? c.timezones.join(", ") : "N/A",
+        c.flags.svg,
+        c.maps.googleMaps
+      );
+      //tunjuk info country
+      document.getElementById("country-info").innerHTML = country.display();
+    })
+    //kalu country tak jumpa
+    .catch((error) => {
+      document.getElementById("country-info").innerHTML =
+        `<p style="color:red;">Country not found. Please try again!</p>`;
+      console.error(error);
+    });
+}
+//function nk tambah country ke favorite
+function addFavorites(countryName) {
+  let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+  if (!favorites.includes(countryName)) {
+    favorites.push(countryName);
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+    alert(`${countryName} added to favorites!`);
+  } else {
+    alert(`${countryName} is already in your favorites.`);
+  }
+}

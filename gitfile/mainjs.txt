@@ -1,0 +1,36 @@
+mainjs
+
+// Import modul daripada Electron
+const { app, BrowserWindow, Menu, ipcMain } = require('electron');
+const path = require('path');
+
+// Terima mesej dari renderer process
+ipcMain.on("msg", (event, data) => {
+  console.log("Message received from renderer:", data);
+});
+
+// Function untuk create window utama
+const createWindow = () => {
+  const mainWindow = new BrowserWindow({
+    width: 1000,
+    height: 700,
+    webPreferences: {
+      nodeIntegration: true,
+      contextIsolation: false
+    }
+  });
+
+
+  // Load fail country.html
+  mainWindow.loadFile(path.join(__dirname, 'renderer/country.html'));
+
+};
+
+// Bila app siap, buat window
+app.whenReady().then(createWindow);
+
+
+// Tutup app bila semua window ditutup
+app.on('window-all-closed', () => {
+  if (process.platform !== 'darwin') app.quit();
+});

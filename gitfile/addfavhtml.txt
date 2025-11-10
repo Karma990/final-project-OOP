@@ -1,0 +1,38 @@
+addfavhtml
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Favorite Countries</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <h1 id="tajuk">World Tracker</h1>
+  </nav>
+
+  <h2>My Favorites List</h2>
+  <table id="favoritesList">
+    <thead>
+      <tr>
+        <th>No.</th>
+        <th>Country Name</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Favorite items will be displayed here -->
+    </tbody>
+  </table>
+
+  <script src="addfav.js"></script>
+
+  <script>
+    document.getElementById("tajuk").onclick = function() {
+      window.location.href = "country.html";
+    };
+  </script>
+</body>
+</html>

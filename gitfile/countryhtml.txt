@@ -1,0 +1,40 @@
+countryhtml
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Tracker</title>
+  <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+  <nav>
+    <h1 id="tajuk">World Tracker</h1>
+  </nav>
+<!-- bile klik huruf world tracker balik kat country.html -->
+  <script>
+    document.getElementById("tajuk").onclick = function() {
+      window.location.href = "country.html";
+    };
+  </script>
+
+  <p>Search any country you want</p>
+
+  <input type="text" id="countryName" placeholder="Enter country name">
+  <button onclick="buttonClicked()">Search</button><button id="seeFavoritesBtn">See Favorites</button>
+  
+  <script>
+  document.getElementById("seeFavoritesBtn").onclick = function() {
+    window.location.href = "addfav.html";
+  };
+  </script>
+
+  <!-- Country info -->
+  <div id="country-info"></div>
+
+  <script src="country.js"></script>
+  <script src="addfav.js"></script>
+</body>
+</html>
